@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Credentials and API keys
+.env
+
+# Run results: reports, screenshots, generated photos
+output/
+
+# Content and inputs that are not automation logic
+texts/*
+!texts/.gitkeep
+images/*
+!images/.gitkeep
+template/*
+!template/.gitkeep
+sites.txt
+sites-*.txt
+explane-text.txt

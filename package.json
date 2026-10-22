@@ -1,0 +1,17 @@
+{
+  "name": "wp-auto-templates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bulk WordPress site setup: theme upload, home page text, featured image, Excel report",
+  "scripts": {
+    "start": "node src/run.js",
+    "setup": "npm install && npx playwright install chromium"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "exceljs": "^4.4.0",
+    "playwright": "^1.48.0",
+    "sharp": "^0.33.5"
+  }
+}

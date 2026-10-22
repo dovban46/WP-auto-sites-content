@@ -1,0 +1,14 @@
+ЧЕРНЕТКА — замініть на свій промт. Формат результату має лишитися таким, як у explane-text.txt.
+
+Write an informational article in Australian English about online pokies / casino mechanics for a general audience.
+
+Topic: {topic}
+
+Requirements:
+- 650–800 words.
+- Output plain HTML only, using just these tags: one <h1> (the article title, first line), then <h2> and <p>.
+- One intro <p> right after the <h1>, then 8–9 sections, each an <h2> with one <p>.
+- Second-to-last section: <h2>Responsible gambling</h2> mentioning Gambling Help Online and BetStop.
+- Last section: <h2>Final Thoughts</h2>.
+- Neutral, explanatory tone. No promises of winnings, no calls to gamble, no brand names, no links.
+- No markdown, no comments, nothing before <h1> or after the last </p>.

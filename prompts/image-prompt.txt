@@ -1,0 +1,8 @@
+# Загальний промт замовника (оригінал):
+#   "створи фото на тематику казино, без тексту та привязки до бренду.
+#    на фото мають бути загальні для казино речі. фото розміру 3:4"
+# Нижче — той самий промт англійською для моделі. Слів "text"/"letters" уникаємо навмисно:
+# від них модель якраз малює написи. {subject} — випадковий рядок з image-subjects.txt.
+# Пропорції задаються в .env (IMAGE_WIDTH / IMAGE_HEIGHT), не тут.
+Realistic photograph on a casino theme: {subject}.
+Generic casino objects only, close-up, warm ambient light, shallow depth of field, clean composition, plain unmarked unbranded surfaces.
