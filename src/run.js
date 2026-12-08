@@ -30,6 +30,8 @@ function loadConfig() {
       limit: { type: 'string' },
       headed: { type: 'boolean', default: false },
       'no-image': { type: 'boolean', default: false },
+      // Only upload and activate the theme; the page text and photo are left as they are.
+      'theme-only': { type: 'boolean', default: false },
     },
   });
   // Prompt files: lines starting with # are notes and are not sent to the image service.
@@ -54,7 +56,8 @@ function loadConfig() {
     basicPass: env.BASIC_AUTH_PASS || '',
     wpUser: env.WP_USER || '',
     wpPass: env.WP_PASS || '',
-    imageProvider: values['no-image'] ? 'none' : (env.IMAGE_PROVIDER || 'pollinations').toLowerCase(),
+    themeOnly: values['theme-only'],
+    imageProvider: values['no-image'] || values['theme-only'] ? 'none' : (env.IMAGE_PROVIDER || 'pollinations').toLowerCase(),
     imagesDir: path.join(ROOT, 'images'),
     imageWidth: Number(env.IMAGE_WIDTH || 1024),
     imageHeight: Number(env.IMAGE_HEIGHT || 768),
@@ -127,11 +130,20 @@ async function main() {
   if (!sites.length) fail(`${path.basename(cfg.sitesFile)} порожній`);
   const theme = loadTheme();
   const texts = loadTextQueue(path.join(ROOT, 'texts'));
-  if (texts.length < sites.length) {
+  if (!cfg.themeOnly && texts.length < sites.length) {
     fail(`сайтів: ${sites.length}, текстів у папці texts/: ${texts.length}. Бракує ${sites.length - texts.length}.`);
   }
 
-  const outDir = path.join(ROOT, 'output', timestamp());
+  // Two runs started in the same second must not share a folder (and overwrite each other's report).
+  const stamp = timestamp();
+  fs.mkdirSync(path.join(ROOT, 'output'), { recursive: true });
+  let outDir = path.join(ROOT, 'output', stamp);
+  for (let n = 2; ; n++) {
+    try { fs.mkdirSync(outDir); break; } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+      outDir = path.join(ROOT, 'output', `${stamp}-${n}`);
+    }
+  }
   const imagesDir = path.join(outDir, 'images');
   const shotsDir = path.join(outDir, 'screenshots');
   fs.mkdirSync(imagesDir, { recursive: true });
@@ -154,6 +166,7 @@ async function main() {
       textFile: texts[i],
       log: (step) => console.log(`  [${host}] ${step}`),
     };
+    if (cfg.themeOnly) return { ...job, textFile: '' };
     try {
       job.article = parseArticle(fs.readFileSync(texts[i], 'utf8'));
     } catch (e) {

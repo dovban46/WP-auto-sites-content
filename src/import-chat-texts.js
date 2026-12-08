@@ -56,7 +56,8 @@ if (sourceFile.toLowerCase().endsWith('.json')) {
       continue;
     }
     for (const s of strings(entry)) {
-      for (const m of s.matchAll(/\{\s*"done": true,[\s\S]*?"marker": "WPTEXT",[\s\S]*?\n\}/g)) {
+      // A single result object, or one item of a returned array (indented closing brace).
+      for (const m of s.matchAll(/\{\s*"done": true,[\s\S]*?"marker": "WPTEXT",[\s\S]*?\n\s*\}/g)) {
         try {
           save(JSON.parse(m[0]).text);
         } catch {

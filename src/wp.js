@@ -263,6 +263,8 @@ export async function processSite(browser, job, cfg) {
       }
       res.theme = `${active.name?.rendered || active.name?.raw || active.stylesheet} ${active.version || ''}`.trim();
 
+      if (cfg.themeOnly) return;
+
       at('find-home');
       homeId = await findHomePage(page, api, origin, job.theme.slug);
 
@@ -304,6 +306,11 @@ export async function processSite(browser, job, cfg) {
         sawMaintenance = false;
         res.notes = `сервер тимчасово не відповідав (502/503/504), повторів: ${attempt}`;
       }
+    }
+
+    if (cfg.themeOnly) {
+      res.ok = true;
+      return res;
     }
 
     at('verify-saved');
